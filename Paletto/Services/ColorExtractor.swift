@@ -5,7 +5,6 @@
 //  Created by Prathmesh Singh on 02/08/26.
 //
 
-import SwiftUI
 import UIKit
 
 struct RGBPixel{
@@ -13,7 +12,7 @@ struct RGBPixel{
     let green: UInt8
     let blue: UInt8
     
-    func distance(to other: RGBPixel) -> Double {
+    nonisolated func distance(to other: RGBPixel) -> Double {
         let redDistance = Double(self.red) - Double(other.red)
         let greenDistance = Double(self.green) - Double(other.green)
         let blueDistance = Double(self.blue) - Double(other.blue)
@@ -23,7 +22,7 @@ struct RGBPixel{
     }
     
     
-    func squaredDistance(to other: Centroid) -> Double {
+    nonisolated func squaredDistance(to other: Centroid) -> Double {
         let redDistance = Double(self.red) - Double(other.red)
         let greenDistance = Double(self.green) - Double(other.green)
         let blueDistance = Double(self.blue) - Double(other.blue)
@@ -38,13 +37,13 @@ struct Centroid: Equatable {
     var green: Double
     var blue: Double
     
-    init(pixel: RGBPixel) {
+    nonisolated init(pixel: RGBPixel) {
         self.red = Double(pixel.red)
         self.green = Double(pixel.green)
         self.blue = Double(pixel.blue)
     }
     
-    init(
+    nonisolated init(
         red: Double,
         green: Double,
         blue: Double
@@ -54,7 +53,7 @@ struct Centroid: Equatable {
         self.blue = blue
     }
     
-    static func nextCentroid(
+    nonisolated static func nextCentroid(
         from pixels: [RGBPixel],
         currentCentroids: [Centroid]
     ) -> Centroid {
@@ -85,7 +84,7 @@ struct Centroid: Equatable {
         return Centroid(pixel: pixels.last!)
     }
     
-    static func initialCentroids(
+    nonisolated static func initialCentroids(
         from pixels: [RGBPixel],
         count: Int
     ) -> [Centroid] {
@@ -114,7 +113,7 @@ struct Centroid: Equatable {
         return centroids
     }
     
-    static func assignPixels(
+    nonisolated static func assignPixels(
         pixels: [RGBPixel],
         to centroids: [Centroid]
     ) -> [[RGBPixel]] {
@@ -126,7 +125,7 @@ struct Centroid: Equatable {
         return cluster
     }
     
-    static func nearestCentroid(
+    nonisolated static func nearestCentroid(
         pixel: RGBPixel,
         centroids: [Centroid]
     ) -> Int {
@@ -143,7 +142,7 @@ struct Centroid: Equatable {
         return nearestIndex
     }
     
-    static func recomputeCentroids (
+    nonisolated static func recomputeCentroids (
         from clusters: [[RGBPixel]]
     ) -> [Centroid] {
         var newCentroids: [Centroid] = []
@@ -171,7 +170,7 @@ struct Centroid: Equatable {
         return newCentroids
     }
     
-    static func run (
+    nonisolated static func run (
         on pixels: [RGBPixel],
         count: Int,
         iterations: Int = 10
@@ -189,7 +188,7 @@ struct Centroid: Equatable {
 
 struct ColorExtractor {
     
-    static func resize(
+    nonisolated static func resize(
         from image: UIImage,
         maximumDimension: CGFloat
     ) -> UIImage {
@@ -213,7 +212,7 @@ struct ColorExtractor {
         }
     }
     
-    static func extract(from image: UIImage) -> [UIColor]? {
+    nonisolated static func extract(from image: UIImage) -> [UIColor]? {
         let image = resize(from: image, maximumDimension: 500)
         guard let cgImage = image.cgImage else{
             print("Not able to convert to CGIImage")
